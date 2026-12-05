@@ -26,9 +26,9 @@ export const profile = {
 
 export const about = {
   summary: [
-    'I am a third-year BS Artificial Intelligence student at the University of Sindh who builds end-to-end AI/ML systems in Python — from NLP pipelines and CNN-based image classifiers to recommendation engines, dashboards and developer tooling.',
-    'I combine applied machine learning (Scikit-learn, TensorFlow, PyTorch, YOLO) with software-engineering practice: REST APIs, automated testing, clean documentation and interactive interfaces. I have a particular interest in low-resource language NLP and AI-assisted developer tools.',
-    'I am currently learning Microsoft Azure, MLOps and cloud deployment, and I am open to internships, research collaboration and meaningful technical projects.',
+    'I am a BS Artificial Intelligence student at the University of Sindh, focused on building practical machine-learning systems and learning how to evaluate them responsibly.',
+    'My projects span computer vision, NLP, data-driven applications, and AI engineering. I aim to take work beyond a model or notebook by documenting experiments and building usable interfaces, APIs, and tests where they fit.',
+    'I am especially interested in low-resource language technology, including Sindhi NLP, and in research-minded AI projects. I am open to internships, research discussions, and thoughtful technical collaboration.',
   ],
   focus: [
     {
@@ -42,14 +42,14 @@ export const about = {
       desc: 'YOLOv8 detection and tracking, OpenCV pipelines, face recognition and CNN classifiers in PyTorch.',
     },
     {
-      title: 'NLP & Generative AI',
+      title: 'Language AI',
       icon: 'sparkles',
-      desc: 'Sindhi NLP tooling, conversational agents with memory, research agents that search, verify and cite.',
+      desc: 'Sindhi text-processing tools, language applications, and research workflows that keep citations connected to sources.',
     },
     {
-      title: 'Data & Backend',
+      title: 'AI Engineering',
       icon: 'server',
-      desc: 'Flask / FastAPI services, SQLite & SQLAlchemy, Streamlit and Plotly dashboards.',
+      desc: 'Turning experiments into documented applications with APIs, databases, dashboards, and automated tests.',
     },
   ],
   stats: [
@@ -67,13 +67,13 @@ export const about = {
 
 export const research = {
   intro:
-    'I am particularly interested in low-resource NLP — especially Sindhi — with the goal of contributing to language technologies for underrepresented languages. I also have research work related to data quality and drift remediation in production machine-learning systems.',
+    'My current research interests center on language technology for underrepresented languages, especially Sindhi, and on careful evaluation of applied AI systems. I treat the projects below as learning and research work, not as claims of production readiness.',
   interests: [
     'Low-resource NLP (Sindhi)',
-    'NLP benchmarking',
-    'ML system reliability',
-    'Data quality & drift remediation',
-    'MLOps',
+    'Text processing & evaluation',
+    'Computer vision segmentation',
+    'Applied ML experiments',
+    'AI system reliability',
     'Explainable & responsible AI',
   ],
 };
@@ -294,10 +294,29 @@ export const projects = [
   {
     name: 'Sindhi NLP Toolkit (Offline)',
     category: 'NLP & GenAI',
+    featured: true,
     desc: 'Offline NLP toolkit for Sindhi (Perso-Arabic script): Unicode normalisation, tokenisation, stopword removal, rule-based stemming and lexicon-based sentiment — for a language with minimal NLP tooling.',
     tags: ['Low-resource NLP', 'Sindhi', 'Unicode', 'Python'],
     repo: 'Sindhi-nlp-toolkit-offline',
-    url: ghFind('sindhi'),
+    url: gh('Sindhi-nlp-toolkit-offline'),
+  },
+  {
+    name: 'FireSight AI',
+    category: 'Computer Vision',
+    featured: true,
+    desc: 'Research-oriented fire and smoke segmentation project comparing a two-channel U-Net semantic segmenter with YOLO11-seg; includes a FastAPI backend and React interface for local experimentation.',
+    tags: ['U-Net', 'YOLO11-seg', 'PyTorch', 'FastAPI'],
+    repo: 'FireSight-AI-Fire-Smoke-Segmentation',
+    url: gh('FireSight-AI-Fire-Smoke-Segmentation'),
+  },
+  {
+    name: 'SENTINEL — IoT Traffic Classification',
+    category: 'Machine Learning',
+    featured: true,
+    desc: 'Academic network-flow classification project comparing tree-based models on CIC-IoT2023 data, with an XGBoost research dashboard. A prototype for research and demonstration, not a production security system.',
+    tags: ['XGBoost', 'CIC-IoT2023', 'Model Evaluation', 'Streamlit'],
+    repo: 'IoT_Attack_Detection',
+    url: gh('IoT_Attack_Detection'),
   },
   {
     name: 'Wikipedia Knowledge Graph Builder',
