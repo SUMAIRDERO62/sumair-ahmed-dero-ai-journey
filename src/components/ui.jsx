@@ -1,17 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export function Reveal({ children, className = '', delay = 0 }) {
   const ref = useRef(null);
-  const [shown, setShown] = useState(false);
+  const [shown, setShown] = useState(() => (
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    typeof IntersectionObserver === 'undefined'
+  ));
 
   useEffect(() => {
+    if (shown) return undefined;
     const el = ref.current;
     if (!el) return undefined;
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || typeof IntersectionObserver === 'undefined') {
-      setShown(true);
-      return undefined;
-    }
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -23,7 +22,7 @@ export function Reveal({ children, className = '', delay = 0 }) {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [shown]);
 
   return (
     <div
@@ -44,54 +43,6 @@ export function SectionHeading({ eyebrow, title, sub }) {
       {sub && <p className="mt-3 text-soft font-light leading-relaxed">{sub}</p>}
     </Reveal>
   );
-}
-
-export function Typewriter({ words, className = '' }) {
-  const [i, setI] = useState(0);
-  const [text, setText] = useState('');
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    const word = words[i % words.length];
-    let t;
-    if (!deleting && text === word) {
-      t = setTimeout(() => setDeleting(true), 1500);
-    } else if (deleting && text === '') {
-      setDeleting(false);
-      setI((x) => x + 1);
-    } else {
-      t = setTimeout(
-        () => setText(word.slice(0, text.length + (deleting ? -1 : 1))),
-        deleting ? 35 : 70
-      );
-    }
-    return () => clearTimeout(t);
-  }, [text, deleting, i, words]);
-
-  return (
-    <span className={className}>
-      {text}
-      <span className="caret" aria-hidden="true" />
-    </span>
-  );
-}
-
-export function useClock(timeZone = 'Asia/Karachi') {
-  const fmt = () =>
-    new Intl.DateTimeFormat('en-GB', {
-      timeZone,
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: true,
-    }).format(new Date());
-  const [now, setNow] = useState(fmt);
-  useEffect(() => {
-    const id = setInterval(() => setNow(fmt()), 1000);
-    return () => clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [timeZone]);
-  return now;
 }
 
 export function LiveDot({ ok = true }) {

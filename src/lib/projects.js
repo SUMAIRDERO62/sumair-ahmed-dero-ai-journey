@@ -20,16 +20,11 @@ export function timeAgo(iso) {
   return `${Math.floor(months / 12)} yr ago`;
 }
 
-export function demoUrl(home) {
-  if (!home) return null;
-  return /^https?:\/\//i.test(home) ? home : `https://${home}`;
-}
-
 /**
  * Merge live GitHub repos with the curated descriptions in data.js.
  * - Every live (non-fork) repo is shown.
  * - Curated entries enrich a repo (nicer title / description / category / tags).
- * - Curated entries whose repo isn't found live are kept (they point to his GitHub profile).
+ * - Curated entries whose repo isn't found live are kept with their configured repository URL.
  */
 export function buildProjects(repos = []) {
   const byRepo = new Map(curated.filter((p) => p.repo).map((p) => [key(p.repo), p]));
@@ -43,10 +38,11 @@ export function buildProjects(repos = []) {
       repo: r.name,
       category: c?.category || 'More Work',
       featured: Boolean(c?.featured),
+      priority: c?.priority || null,
       desc: c?.desc || r.description || 'Open-source project on GitHub.',
       tags: c?.tags || (r.topics?.length ? r.topics.slice(0, 4) : r.language ? [r.language] : []),
       url: r.html_url,
-      demo: demoUrl(r.homepage),
+      demo: c?.demo || null,
       stars: r.stargazers_count || 0,
       language: r.language || null,
       updated: r.pushed_at || r.updated_at || null,
@@ -57,7 +53,7 @@ export function buildProjects(repos = []) {
 
   curated.forEach((c) => {
     if (c.repo && !seen.has(key(c.repo))) {
-      out.push({ ...c, demo: null, stars: 0, language: null, updated: null, created: null, live: false });
+      out.push({ ...c, demo: c.demo || null, stars: 0, language: null, updated: null, created: null, live: false });
     }
   });
 

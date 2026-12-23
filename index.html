@@ -4,18 +4,43 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0d0f14" />
-    <title>Sumair Ahmed Dero — AI / ML Engineer</title>
+    <meta name="theme-color" content="#070b14" />
+    <link rel="canonical" href="https://sumair-ahmed-dero-ai-journey.vercel.app/" />
+    <title>Sumair Ahmed Dero — AI/ML Developer &amp; Researcher</title>
     <meta
       name="description"
-      content="Portfolio of Sumair Ahmed Dero — BS Artificial Intelligence student and AI/ML engineer building NLP, computer vision and intelligent applications in Python."
+      content="AI/ML Developer focused on Python, NLP, computer vision and AI research. Explore Sumair Ahmed Dero’s verified projects, experience, education and publications."
     />
-    <meta property="og:title" content="Sumair Ahmed Dero — AI / ML Engineer" />
+    <meta property="og:site_name" content="Sumair Ahmed Dero Portfolio" />
+    <meta property="og:title" content="Sumair Ahmed Dero — AI/ML Developer &amp; Researcher" />
     <meta
       property="og:description"
-      content="AI Engineer • ML Engineer • AI Researcher. Machine learning, computer vision, NLP and intelligent applications."
+      content="Python, NLP, computer vision, AI research and selected engineering projects."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sumair-ahmed-dero-ai-journey.vercel.app/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Sumair Ahmed Dero — AI/ML Developer &amp; Researcher" />
+    <meta
+      name="twitter:description"
+      content="Python, NLP, computer vision, AI research and selected engineering projects."
+    />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('portfolio-theme');
+          const system = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+          const hasSaved = saved === 'light' || saved === 'dark';
+          const theme = hasSaved ? saved : system;
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.dataset.themeSource = hasSaved ? 'saved' : 'system';
+          document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f5f8fd' : '#070b14';
+        } catch {
+          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.dataset.themeSource = 'system';
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

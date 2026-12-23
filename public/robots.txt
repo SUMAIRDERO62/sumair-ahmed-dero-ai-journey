@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sumair-ahmed-dero-ai-journey.vercel.app/sitemap.xml

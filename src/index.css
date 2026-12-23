@@ -1,42 +1,80 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-
 @import "tailwindcss";
 
+:root {
+  color-scheme: dark;
+  --app-bg: #070b14;
+  --app-panel: #0d1422;
+  --app-card: #111b2d;
+  --app-line: #20314a;
+  --app-ink: #e7eefb;
+  --app-soft: #b7c5dd;
+  --app-mute: #8293ad;
+  --app-accent: #60a5fa;
+  --app-accent2: #a78bfa;
+  --app-danger: #fca5a5;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --app-bg: #f5f8fd;
+  --app-panel: #edf2f9;
+  --app-card: #ffffff;
+  --app-line: #d7e1ef;
+  --app-ink: #13233a;
+  --app-soft: #43546d;
+  --app-mute: #5b6b82;
+  --app-accent: #2563eb;
+  --app-accent2: #7c3aed;
+  --app-danger: #b91c1c;
+}
+
 @theme {
-  --color-bg: #0b0d12;
-  --color-panel: #12151c;
-  --color-card: #181c26;
-  --color-line: #252a37;
-  --color-ink: #f4f6fb;
-  --color-soft: #c3c8d6;
-  --color-mute: #8b92a5;
-  --color-accent: #5eead4;
-  --color-accent2: #a78bfa;
-  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--app-bg);
+  --color-panel: var(--app-panel);
+  --color-card: var(--app-card);
+  --color-line: var(--app-line);
+  --color-ink: var(--app-ink);
+  --color-soft: var(--app-soft);
+  --color-mute: var(--app-mute);
+  --color-accent: var(--app-accent);
+  --color-accent2: var(--app-accent2);
+  --color-danger: var(--app-danger);
+  --font-sans: Inter, ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
 }
 
 html {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  background: var(--app-bg);
 }
 
 body {
-  background-color: var(--color-bg);
-  color: var(--color-ink);
+  background-color: var(--app-bg);
+  color: var(--app-ink);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   background-image:
-    radial-gradient(60rem 30rem at 10% -10%, rgba(94, 234, 212, 0.08), transparent 60%),
-    radial-gradient(50rem 30rem at 100% 0%, rgba(167, 139, 250, 0.09), transparent 60%);
-  background-attachment: fixed;
+    radial-gradient(55rem 35rem at 5% -10%, color-mix(in srgb, var(--app-accent) 9%, transparent), transparent 65%),
+    radial-gradient(50rem 35rem at 100% 10%, color-mix(in srgb, var(--app-accent2) 8%, transparent), transparent 65%);
 }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--color-bg); }
-::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
-::selection { background: rgba(94, 234, 212, 0.3); }
+::-webkit-scrollbar-track { background: var(--app-bg); }
+::-webkit-scrollbar-thumb { background: var(--app-line); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--app-accent); }
+::selection { background: color-mix(in srgb, var(--app-accent) 30%, transparent); }
+
+:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 3px;
+}
+
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease !important;
+}
 
 @utility text-gradient {
   background-image: linear-gradient(90deg, var(--color-accent), var(--color-accent2));
@@ -45,47 +83,87 @@ body {
   color: transparent;
 }
 
-@utility animate-marquee {
-  animation: marquee 40s linear infinite;
-}
-@utility animate-marquee-reverse {
-  animation: marquee 40s linear infinite reverse;
-}
-@utility mask-edges {
-  -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+.glass-panel {
+  background: color-mix(in srgb, var(--app-card) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--app-line) 82%, transparent);
+  box-shadow: 0 24px 80px color-mix(in srgb, #020617 16%, transparent);
+  backdrop-filter: blur(18px);
 }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-50% - 0.5rem)); }
-}
-@keyframes blink {
-  0%, 49% { opacity: 1; }
-  50%, 100% { opacity: 0; }
-}
-@keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+.neural-visual {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 66%;
+  opacity: 0.58;
+  pointer-events: none;
 }
 
-.caret {
-  display: inline-block;
-  width: 2px;
-  height: 1em;
-  margin-left: 4px;
-  vertical-align: middle;
-  background: var(--color-accent);
-  animation: blink 1s steps(1) infinite;
+.neural-visual svg {
+  width: 100%;
+  height: 100%;
 }
 
-.skeleton {
-  background: linear-gradient(90deg, var(--color-card) 25%, var(--color-line) 50%, var(--color-card) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 1.6s linear infinite;
+.neural-link {
+  stroke-width: 1.4;
+  stroke-dasharray: 16 12;
+  animation: neural-flow 7s ease-in-out infinite;
+}
+
+.neural-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: neural-breathe 4.8s ease-in-out infinite;
+}
+
+.neural-particle {
+  opacity: 0.45;
+  animation: neural-float 6s ease-in-out infinite;
+}
+
+.hero-enter {
+  animation: hero-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-enter-delay-1 { animation-delay: 80ms; }
+.hero-enter-delay-2 { animation-delay: 160ms; }
+.hero-enter-delay-3 { animation-delay: 240ms; }
+.hero-enter-delay-4 { animation-delay: 320ms; }
+.hero-enter-delay-5 { animation-delay: 400ms; }
+
+@keyframes neural-flow {
+  0%, 100% { opacity: 0.4; stroke-dashoffset: 0; }
+  50% { opacity: 0.9; stroke-dashoffset: -28; }
+}
+
+@keyframes neural-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(0.88); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+@keyframes neural-float {
+  0%, 100% { opacity: 0.2; transform: translateY(3px); }
+  50% { opacity: 0.75; transform: translateY(-10px); }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 639px) {
+  .neural-visual {
+    inset: 24% -10% auto auto;
+    width: 100%;
+    height: 72%;
+    opacity: 0.2;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-marquee, .animate-marquee-reverse, .caret, .skeleton { animation: none; }
+  .neural-link, .neural-node, .neural-particle, .hero-enter, .animate-ping { animation: none !important; }
+  .neural-link { opacity: 0.55; }
+  .neural-node { opacity: 0.8; }
+  .neural-particle { opacity: 0.35; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }

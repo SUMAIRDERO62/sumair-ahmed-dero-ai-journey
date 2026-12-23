@@ -1,58 +1,61 @@
-# Sumair Ahmed Dero — AI Portfolio
+# Sumair Ahmed Dero — AI/ML Developer Portfolio
 
-Personal portfolio for **Sumair Ahmed Dero**, a BS Artificial Intelligence student at the University of Sindh. It brings together my projects, areas of interest, education, training, and contact links, with a focus on practical AI engineering and applied research.
+A personal portfolio presenting Sumair Ahmed Dero’s professional background, selected AI/ML projects, research, education, experience, certifications, and resumes.
+
+**Professional identity:** AI/ML Developer | Python, NLP & Computer Vision | AI Research
 
 **Live site:** [sumair-ahmed-dero-ai-journey.vercel.app](https://sumair-ahmed-dero-ai-journey.vercel.app/)
-
 **GitHub:** [@SUMAIRDERO62](https://github.com/SUMAIRDERO62) · **LinkedIn:** [Sumair Ahmed Dero](https://www.linkedin.com/in/sumair-ahmed-dero-70ba852a0)
 
-## What the portfolio includes
+## Portfolio sections
 
-- A professional introduction and areas of focus.
-- Education, experience, training, and listed certifications.
-- A project explorer that syncs public repositories from GitHub, with search, category filters, sorting, and curated descriptions.
-- A career timeline that combines portfolio entries with repository activity.
-- Skills, contact links, and a downloadable CV.
-- A curated project snapshot when the GitHub API is unavailable.
+- Hero introduction with GitHub, LinkedIn, and resume links
+- About, technical skills, and current focus
+- Priority project cards followed by searchable public repositories
+- Research interests, projects, and publication
+- Experience, education, certifications, and additional training
+- Resume Center with four original PDFs
+- Professional contact links
 
-## Selected work
+## Selected projects
 
-| Project | Focus |
-| --- | --- |
-| [Sindhi NLP Toolkit](https://github.com/SUMAIRDERO62/Sindhi-nlp-toolkit-offline) | Offline Sindhi text normalization, tokenization, stopword removal, rule-based stemming, and lexicon-based sentiment analysis. |
-| [FireSight AI](https://github.com/SUMAIRDERO62/FireSight-AI-Fire-Smoke-Segmentation) | Research-oriented fire and smoke segmentation experiments using U-Net and YOLO11-seg. The project is for local development and research, not a deployed service. |
-| [SENTINEL — IoT Traffic Classification](https://github.com/SUMAIRDERO62/IoT_Attack_Detection) | Academic network-flow classification and model comparison using CIC-IoT2023 data. This prototype is not a production security system. |
-| [Autonomous AI Research Agent](https://github.com/SUMAIRDERO62/Autonomous-AI-Research-Agent) | A research workflow that searches, reads, and cites sources retrieved during its run. |
-| [AI-Powered Code Review Bot](https://github.com/SUMAIRDERO62/-AI-Powered-Code-Review-Bot) | AST-based Python analysis with quality reporting and a Streamlit interface. |
+| Project | Technical focus | Repository |
+| --- | --- | --- |
+| Autonomous AI Research Agent | Search, reading, source verification, and citations in generated reports. | [Repository](https://github.com/SUMAIRDERO62/Autonomous-AI-Research-Agent) |
+| Real-Time Vehicle Detection | YOLOv8-based vehicle detection, tracking, and unique counting. | [Repository](https://github.com/SUMAIRDERO62/real-time-vehicle-detection) |
+| AI-Powered Code Review Bot | Python AST analysis, complexity checks, dead-code detection, and reporting. | [Repository](https://github.com/SUMAIRDERO62/-AI-Powered-Code-Review-Bot) |
+| Speech Emotion Recognition | CNN-LSTM speech-emotion classification. | [Repository](https://github.com/SUMAIRDERO62/speech-emotion-recognition) |
+| HireLens AI | CV scoring, ATS compatibility analysis, and keyword feedback. | [Repository](https://github.com/SUMAIRDERO62/HireLens-AI) |
+| Personal Finance Manager | CLI for income, expense, budget, savings-goal tracking, and reports. | [Repository](https://github.com/SUMAIRDERO62/Personal-Finance-Manager) |
 
-These are individual projects and learning work; their repository documentation describes implementation details, evaluation, and limitations.
+Project summaries and technology tags are maintained in `src/data.js`. A live demo is shown only when its URL has been explicitly verified and configured there.
+
+## Resumes
+
+The original PDF files remain in `public/`; phone details have been redacted without changing their filenames:
+
+- `Sumair_Ahmed_Dero_AI_ML_Resume_2027.pdf`
+- `Sumair_Ahmed_Dero_AI_Research_NLP_Resume_2027.pdf`
+- `Sumair_Ahmed_Dero_Computer_Vision_Resume_2027.pdf`
+- `Sumair_Ahmed_Dero_Data_Science_Intern_Resume_2027.pdf`
 
 ## Technology
 
-- **UI:** React 19, Vite 8, Tailwind CSS 4
-- **Icons:** Lucide React
-- **Data:** GitHub REST API with curated local fallback
-- **Quality:** ESLint
-- **Deployment:** Vercel
+- React 19, Vite 8, and Tailwind CSS 4
+- Lucide React icons
+- Public GitHub REST API with a short-lived browser cache and curated fallback
+- Lightweight CSS and SVG motion; no animation framework
 
 ## Run locally
 
-### Requirements
-
-- Node.js 20 or later
-- npm
-- Git
+Requirements: Node.js 20 or later and npm.
 
 ```bash
-git clone https://github.com/SUMAIRDERO62/sumair-ahmed-dero-ai-journey.git
-cd sumair-ahmed-dero-ai-journey
 npm install
 npm run dev
 ```
 
-Vite prints the local development URL after the server starts.
-
-## Checks and production build
+Run the project checks and production build:
 
 ```bash
 npm run lint
@@ -60,38 +63,10 @@ npm run build
 npm run preview
 ```
 
-The production files are written to `dist/`.
-
-## Content and project layout
-
-Most portfolio content is maintained in `src/data.js`. Update it when education, experience, certifications, contact details, or curated project descriptions change.
-
-```text
-src/
-├── components/   # Page sections and shared UI
-├── hooks/        # GitHub data hook
-├── lib/          # Project mapping and helpers
-├── data.js       # Profile and curated portfolio content
-├── App.jsx
-└── index.css
-public/           # Static assets, including the CV
-```
-
-The project listing reads public repositories from the configured GitHub profile and merges them with curated metadata in `src/data.js`. Keep repository names and links accurate when adding a curated entry.
-
-## Deployment
-
-The site is deployed on Vercel. For a separate deployment, import the repository and use:
-
-- **Framework preset:** Vite
-- **Build command:** `npm run build`
-- **Output directory:** `dist`
-
-Review the Vercel project settings and `vercel.json` before changing deployment configuration.
+The production files are written to `dist/`. The Vercel deployment configuration is unchanged.
 
 ## Contact
 
 - **Email:** [sumairdero62@gmail.com](mailto:sumairdero62@gmail.com)
 - **LinkedIn:** [Sumair Ahmed Dero](https://www.linkedin.com/in/sumair-ahmed-dero-70ba852a0)
 - **GitHub:** [@SUMAIRDERO62](https://github.com/SUMAIRDERO62)
-- **Portfolio:** [Visit the live site](https://sumair-ahmed-dero-ai-journey.vercel.app/)

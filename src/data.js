@@ -6,14 +6,11 @@ export const profile = {
   name: 'Sumair Ahmed Dero',
   shortName: 'Sumair Ahmed',
   initials: 'SD',
-  role: 'AI / ML Engineer',
-  headline: 'AI Engineer • ML Engineer • AI Researcher',
+  role: 'AI/ML Developer',
+  headline: 'AI/ML Developer | Python, NLP & Computer Vision | AI Research',
   tagline:
     'Building intelligent systems that move from research to real-world software.',
   email: 'sumairdero62@gmail.com',
-  phone: '+92 342 315 9267',
-  phoneHref: 'tel:+923423159267',
-  whatsapp: 'https://wa.me/923423159267?text=Hi%20Sumair%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect.',
   location: 'Hyderabad, Sindh, Pakistan',
   github: 'SUMAIRDERO62',
   githubUrl: 'https://github.com/SUMAIRDERO62',
@@ -21,8 +18,39 @@ export const profile = {
   // GitHub avatar — falls back to initials if it fails to load.
   // To use your own photo instead: put it in /public/Profileimage.jpeg and set avatar: '/Profileimage.jpeg'
   avatar: 'https://avatars.githubusercontent.com/u/189377018?v=4',
-  cv: '/Sumair_Ahmed_Dero_CV.pdf',
 };
+
+export const resumes = [
+  {
+    title: 'AI / ML Engineer',
+    audience: 'AI engineering roles',
+    description: 'Python, machine learning, APIs, software engineering, research and selected AI projects.',
+    file: '/Sumair_Ahmed_Dero_AI_ML_Resume_2027.pdf',
+    filename: 'Sumair_Ahmed_Dero_AI_ML_Resume_2027.pdf',
+    primary: true,
+  },
+  {
+    title: 'AI Research & NLP',
+    audience: 'Research and language technology',
+    description: 'Applied AI research, the co-authored MLOps paper, Sindhi NLP and research-oriented projects.',
+    file: '/Sumair_Ahmed_Dero_AI_Research_NLP_Resume_2027.pdf',
+    filename: 'Sumair_Ahmed_Dero_AI_Research_NLP_Resume_2027.pdf',
+  },
+  {
+    title: 'Computer Vision',
+    audience: 'Computer vision and deep learning',
+    description: 'Object detection, face recognition, CNNs, PyTorch, OpenCV and vision projects.',
+    file: '/Sumair_Ahmed_Dero_Computer_Vision_Resume_2027.pdf',
+    filename: 'Sumair_Ahmed_Dero_Computer_Vision_Resume_2027.pdf',
+  },
+  {
+    title: 'Data Science Intern',
+    audience: 'Data and analytics internships',
+    description: 'Python, SQL, data analysis, predictive modeling, REST APIs and tested applications.',
+    file: '/Sumair_Ahmed_Dero_Data_Science_Intern_Resume_2027.pdf',
+    filename: 'Sumair_Ahmed_Dero_Data_Science_Intern_Resume_2027.pdf',
+  },
+];
 
 export const about = {
   summary: [
@@ -30,6 +58,8 @@ export const about = {
     'My projects span computer vision, NLP, data-driven applications, and AI engineering. I aim to take work beyond a model or notebook by documenting experiments and building usable interfaces, APIs, and tests where they fit.',
     'I am especially interested in low-resource language technology, including Sindhi NLP, and in research-minded AI projects. I am open to internships, research discussions, and thoughtful technical collaboration.',
   ],
+  philosophy:
+    'Evaluate models responsibly, document experiments, and build usable interfaces, APIs, and tests where they fit.',
   focus: [
     {
       title: 'Machine Learning',
@@ -52,12 +82,6 @@ export const about = {
       desc: 'Turning experiments into documented applications with APIs, databases, dashboards, and automated tests.',
     },
   ],
-  stats: [
-    { value: '75+', label: 'GitHub repositories' },
-    { value: '10+', label: 'Internships & trainings' },
-    { value: '5', label: 'Google certificates' },
-    { value: '3.32', label: 'Current CGPA' },
-  ],
   currently: [
     'Building practical, tested and documented AI applications',
     'Improving model evaluation, explainability and deployment workflows',
@@ -68,6 +92,31 @@ export const about = {
 export const research = {
   intro:
     'My current research interests center on language technology for underrepresented languages, especially Sindhi, and on careful evaluation of applied AI systems. I treat the projects below as learning and research work, not as claims of production readiness.',
+  methodology: [
+    'Define the research question and document the data and assumptions.',
+    'Establish a baseline before comparing approaches.',
+    'Evaluate with relevant metrics and record limitations.',
+    'Keep experiments and implementation details reproducible.',
+  ],
+  publication: {
+    title: 'An Automated Data Quality and Drift Remediation Pipeline for Production Machine Learning Systems',
+    citation: 'Spectrum of Engineering Sciences, 4(3), 4935–4956 · 2026',
+    role: 'Co-author',
+    doi: '10.5281/zenodo.21847973',
+    url: 'https://doi.org/10.5281/zenodo.21847973',
+  },
+  projects: [
+    {
+      title: 'Sindhi NLP Toolkit (Offline)',
+      focus: 'Unicode normalization, tokenization, stopword removal, rule-based stemming and lexicon-based sentiment analysis.',
+      url: 'https://github.com/SUMAIRDERO62/Sindhi-nlp-toolkit-offline',
+    },
+    {
+      title: 'FireSight AI',
+      focus: 'Research-oriented comparison of U-Net and YOLO11-seg for fire and smoke segmentation.',
+      url: 'https://github.com/SUMAIRDERO62/FireSight-AI-Fire-Smoke-Segmentation',
+    },
+  ],
   interests: [
     'Low-resource NLP (Sindhi)',
     'Text processing & evaluation',
@@ -127,8 +176,14 @@ export const education = [
   {
     title: 'BS Artificial Intelligence',
     place: 'University of Sindh, Jamshoro',
-    date: '2024 – 2028 · 3rd year',
+    date: '2024 – 2027 · Final year, expected graduation 2027',
     desc: 'Current CGPA: 3.32',
+  },
+  {
+    title: 'Associate Degree (A.D.), Arts, Humanities & Social Sciences',
+    place: 'Shaheed Benazir Bhutto University',
+    date: '2024 – 2026 · Completed',
+    desc: '',
   },
   {
     title: 'HSSC — Pre-Engineering',
@@ -198,6 +253,8 @@ export const training = [
 
 export const certifications = [
   { title: 'Elements of AI Agents', issuer: 'Certificate', date: '', code: '' },
+  { title: 'AI Architect — Certificate of Completion', issuer: 'PMU-ORIC, University of Sindh / BBSHRRDB, Phase XIV, Government of Sindh (Batch I)', date: 'Sep 2025 – Mar 2026', code: '' },
+  { title: 'Vibe Engineering with AI Agents', issuer: 'Saylani Welfare International Trust / Emra Skills', date: '', code: '' },
   { title: 'Google AI Essentials', issuer: 'Google · Coursera', date: 'Aug 2025', code: '1IHOTLMC2PKG' },
   { title: 'Google Prompting Essentials', issuer: 'Google · Coursera', date: 'Aug 2025', code: '4J7KIYIYMG4I' },
   { title: 'Google IT Automation with Python', issuer: 'Google · Coursera', date: 'Sep 2025', code: '0500PAH8WNFU' },
@@ -215,6 +272,7 @@ export const projects = [
     name: 'Real-Time Vehicle Detection',
     category: 'Computer Vision',
     featured: true,
+    priority: 2,
     desc: 'YOLOv8-based vehicle detection, tracking and unique counting, delivered through a Streamlit interface.',
     tags: ['YOLOv8', 'OpenCV', 'Streamlit', 'Python'],
     repo: 'real-time-vehicle-detection',
@@ -233,6 +291,7 @@ export const projects = [
     name: 'Autonomous AI Research Agent',
     category: 'NLP & GenAI',
     featured: true,
+    priority: 1,
     desc: 'Research workflow that searches, reads, verifies and cites its sources inside generated reports.',
     tags: ['LLM Agents', 'Web Search', 'Citations', 'Python'],
     repo: 'Autonomous-AI-Research-Agent',
@@ -251,6 +310,7 @@ export const projects = [
     name: 'Speech Emotion Recognition',
     category: 'Machine Learning',
     featured: true,
+    priority: 4,
     desc: 'CNN-LSTM deep-learning model that recognises emotion from audio.',
     tags: ['CNN', 'LSTM', 'Audio', 'Deep Learning'],
     repo: 'speech-emotion-recognition',
@@ -260,6 +320,7 @@ export const projects = [
     name: 'AI-Powered Code Review Bot',
     category: 'Full-Stack & Tools',
     featured: true,
+    priority: 3,
     desc: 'AST-based static analysis that computes cyclomatic complexity, detects dead code and scores quality, with HTML reports and a Streamlit dashboard.',
     tags: ['AST', 'Pytest', 'Streamlit', 'Python'],
     repo: '-AI-Powered-Code-Review-Bot',
@@ -286,6 +347,8 @@ export const projects = [
   {
     name: 'HireLens AI',
     category: 'NLP & GenAI',
+    featured: true,
+    priority: 5,
     desc: 'Evaluates CVs like a professional recruiter — structured scoring, ATS compatibility analysis, keyword optimisation and actionable feedback.',
     tags: ['NLP', 'ATS', 'Scoring', 'Python'],
     repo: 'HireLens-AI',
@@ -313,6 +376,7 @@ export const projects = [
     name: 'SENTINEL — IoT Traffic Classification',
     category: 'Machine Learning',
     featured: true,
+    demo: 'https://io-t-attack-detection.vercel.app/',
     desc: 'Academic network-flow classification project comparing tree-based models on CIC-IoT2023 data, with an XGBoost research dashboard. A prototype for research and demonstration, not a production security system.',
     tags: ['XGBoost', 'CIC-IoT2023', 'Model Evaluation', 'Streamlit'],
     repo: 'IoT_Attack_Detection',
@@ -377,6 +441,8 @@ export const projects = [
   {
     name: 'Personal Finance Manager',
     category: 'Full-Stack & Tools',
+    featured: true,
+    priority: 6,
     desc: 'Production-ready command-line app to track income, expenses, budgets and savings goals and generate financial reports.',
     tags: ['SQLAlchemy', 'Pandas', 'CLI', 'Python'],
     repo: 'Personal-Finance-Manager',
@@ -392,64 +458,4 @@ export const categories = [
   'Data & Dashboards',
   'Full-Stack & Tools',
   'More Work',
-];
-
-// ─────────────────────────────────────────────────────────────
-//  The journey: chapters in order. GitHub repos are placed into
-//  each chapter automatically by their creation date (live).
-//  range = [from, to] as YYYY-MM-DD (null = open-ended)
-// ─────────────────────────────────────────────────────────────
-export const journey = [
-  {
-    id: 'foundation',
-    period: '2021 – 2024',
-    title: 'Where it started',
-    blurb: 'Pre-engineering first, then the decision to commit to Artificial Intelligence.',
-    range: [null, '2024-11-30'],
-    items: [
-      { type: 'Education', date: '2021 – 2023', title: 'HSSC — Pre-Engineering', place: 'Government Boys Degree College, Shahdadpur' },
-      { type: 'Milestone', date: '2024', title: 'Started BS Artificial Intelligence', place: 'University of Sindh, Jamshoro', desc: 'Began the AI degree and started learning Python, machine learning and building first projects.' },
-    ],
-  },
-  {
-    id: 'first-steps',
-    period: 'Dec 2024 – Dec 2025',
-    title: 'First steps in industry',
-    blurb: 'Remote internships, hands-on ML and the first certifications.',
-    range: ['2024-12-01', '2025-12-31'],
-    items: [
-      { type: 'Internship', date: 'Dec 2024 – Jan 2025', title: 'Machine Learning Intern Developer', place: 'ARCH Technologies (SAP Consulting Partner)', desc: 'Built end-to-end ML models from raw data to prediction with Python and Scikit-learn; automated data collection via web scraping and Google Forms.' },
-      { type: 'Internship', date: 'Jan – Apr 2025', title: 'Python Programming Internship', place: 'CodeAlpha' },
-      { type: 'Internship', date: 'Feb 2025', title: 'Artificial Intelligence Internship', place: 'CodeAlpha' },
-      { type: 'Internship', date: 'May – Aug 2025', title: 'Machine Learning Internship', place: 'CodeAlpha' },
-      { type: 'Certification', date: 'Aug – Sep 2025', title: 'Google Career Certificates', place: 'Google · Coursera', desc: 'AI Essentials, Prompting Essentials, IT Automation with Python, Cybersecurity and UX Design.' },
-    ],
-  },
-  {
-    id: 'research-applied',
-    period: 'Jan – Aug 2026',
-    title: 'Research & applied AI',
-    blurb: 'Research work at the university and larger, tested, documented projects.',
-    range: ['2026-01-01', '2026-08-31'],
-    items: [
-      { type: 'Research', date: 'Apr 2026 – Present', title: 'Research Assistant', place: 'ORIC / BBSHRRDB / PMU, University of Sindh', desc: 'Contributing AI-driven methodologies to institutional research projects; data analysis and documentation.' },
-      { type: 'Internship', date: 'Apr – May 2026', title: 'AI Intern', place: 'DecodeLabs' },
-      { type: 'Internship', date: 'Jul 2026 – Jan 2027', title: 'Python Intern', place: 'The Developers Arena (Remote)' },
-    ],
-  },
-  {
-    id: 'now',
-    period: 'Sep 2026 – Now',
-    title: 'Now — working across five teams',
-    blurb: 'Parallel remote roles in AI, data science and Python development, while shipping on GitHub every week.',
-    range: ['2026-09-01', null],
-    current: true,
-    items: [
-      { type: 'Internship', date: 'Oct 2026 – Present', title: 'AI & ML Intern', place: 'Next Gen Software Hub Pvt. Ltd.', desc: 'Applying AI/ML concepts to practical tasks in a structured, mentor-led environment.' },
-      { type: 'Internship', date: 'Sep 2026 – Present', title: 'Artificial Intelligence Intern', place: 'Syntecxhub', desc: 'Applying AI and ML to real-world projects and following industry-oriented development practices.' },
-      { type: 'Internship', date: 'Sep 2026 – Present', title: 'Data Science & Analytics Intern', place: 'Zidio Development', desc: 'Python, data analysis, machine learning and AI on real-world data-driven tasks.' },
-      { type: 'Internship', date: 'Sep 2026 – Present', title: 'Data Science Intern', place: 'Axlero Innovative Solutions', desc: 'Cleaning and analysing datasets, predictive modelling, SQL queries, reports and visualisations.' },
-      { type: 'Internship', date: 'Sep 2026 – Present', title: 'Python Development Intern', place: 'Auspify Technologies', desc: 'Building and shipping practical Python software.' },
-    ],
-  },
 ];
